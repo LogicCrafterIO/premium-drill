@@ -1,2 +1,5 @@
 .vercel/
 .vercel
+
+.venv/
+__pycache__/

@@ -23,7 +23,8 @@
     <label>Difficulty <select id="difficulty"><option value="atm">At the money</option><option value="mixed">Across strikes</option></select></label>
   </div>
   <section class="card" aria-labelledby="contract">
-    <div class="contract"><h2 id="contract"></h2><span id="kind"></span></div>
+    <div class="contract"><h2 id="contract" tabindex="-1"></h2><span id="kind"></span></div>
+    <p id="quote-status" class="fine" role="status"></p>
     <dl id="market"></dl>
     <form id="guess-form">
       <label for="guess">Your estimate <span>USD per share</span></label>

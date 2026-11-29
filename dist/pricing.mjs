@@ -1,11 +1,11 @@
 import { indexPools } from './index-pools.mjs';
 
 const profiles = {
-  SPY: { name: 'S&P 500 ETF', spot: 680, step: 5, vols: [14, 18, 23] },
-  QQQ: { name: 'Nasdaq-100 ETF', spot: 625, step: 5, vols: [19, 24, 31] },
-  AAPL: { name: 'Apple', spot: 350, step: 5, vols: [23, 30, 38] },
-  AMD: { name: 'Advanced Micro Devices', spot: 420, step: 5, vols: [35, 47, 62] },
-  CORZ: { name: 'Core Scientific', spot: 12, step: 0.5, vols: [55, 75, 95] },
+  SPY: { name: 'S&P 500 ETF', step: 5, vols: [14, 18, 23] },
+  QQQ: { name: 'Nasdaq-100 ETF', step: 5, vols: [19, 24, 31] },
+  AAPL: { name: 'Apple', step: 5, vols: [23, 30, 38] },
+  AMD: { name: 'Advanced Micro Devices', step: 5, vols: [35, 47, 62] },
+  CORZ: { name: 'Core Scientific', step: 0.5, vols: [55, 75, 95] },
 };
 
 const sample = items => items[Math.floor(Math.random() * items.length)];
@@ -35,21 +35,24 @@ export function premium(puzzle) {
     : strike * cdf(-d2) - spot * cdf(-d1);
 }
 
-export function makePuzzle(filter, difficulty) {
+export function pickUnderlying(filter) {
   const pool = indexPools[filter];
   const member = pool && sample(pool);
   const ticker = member ? member[0] : filter === 'mix' ? sample(Object.keys(profiles)) : filter;
   const profile = profiles[ticker] ?? {
     name: member[1],
-    spot: sample([25, 50, 75, 100, 125, 150, 200, 250, 300]),
     step: 2.5,
     vols: [20, 30, 40, 50],
   };
-  const { name, spot, step, vols } = profile;
+  return { ticker, ...profile };
+}
+
+export function makePuzzle({ ticker, name, step, vols }, difficulty, spot) {
   const puzzle = { ticker, name, spot, iv: sample(vols) / 100, days: sample([7, 14, 30, 45, 60]), kind: sample(['Call', 'Put']) };
   if (difficulty === 'atm') return { ...puzzle, strike: spot };
   const distance = expectedMove(puzzle) * sample([-1, -0.5, 0, 0.5, 1]);
-  return { ...puzzle, strike: spot + Math.round(distance / step) * step };
+  const strike = spot + Math.round(distance / step) * step;
+  return { ...puzzle, strike: strike > 0 ? strike : spot };
 }
 
 export function mentalEstimate(puzzle) {

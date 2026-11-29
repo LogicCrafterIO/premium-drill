@@ -2,7 +2,12 @@
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
 
-HOST="${HOST:-127.0.0.1}"
-PORT="${PORT:-8080}"
+if [[ ! -x .venv/bin/python ]]; then
+    python3 -m venv .venv
+fi
 
-exec python3 -m http.server "$PORT" --bind "$HOST" --directory dist
+if ! .venv/bin/python -c 'import yfinance' 2>/dev/null; then
+    .venv/bin/python -m pip install -r requirements.txt
+fi
+
+exec .venv/bin/python serve.py
