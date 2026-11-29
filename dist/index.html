@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111b17">
+<meta name="description" content="Practice estimating option premiums in your head.">
+<title>Premium Drill</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<main>
+  <header class="top"><strong><span class="mark" aria-hidden="true">≈</span> Premium Drill</strong><button id="learn-button" class="quiet" type="button">How to estimate</button></header>
+  <section class="intro"><h1>Price it in your head.</h1><p>Estimate the premium, then see how close you got.</p></section>
+  <div class="toolbar">
+    <label>Underlying <select id="underlying"><option value="mix">Mixed</option><option>SPY</option><option>QQQ</option><option>AAPL</option><option>AMD</option><option>CORZ</option></select></label>
+    <label>Difficulty <select id="difficulty"><option value="atm">At the money</option><option value="mixed">Across strikes</option></select></label>
+  </div>
+  <section class="card" aria-labelledby="contract">
+    <div class="contract"><h2 id="contract"></h2><span id="kind"></span></div>
+    <dl id="market"></dl>
+    <form id="guess-form">
+      <label for="guess">Your estimate <span>USD per share</span></label>
+      <div class="entry"><div class="input-wrap"><span aria-hidden="true">$</span><input id="guess" required inputmode="decimal" maxlength="12" autocomplete="off" placeholder="0.00" aria-describedby="error"></div><button class="primary" id="check">Check estimate</button></div>
+      <p id="error" role="alert" hidden></p>
+    </form>
+    <div class="actions"><button class="quiet" id="hint-button" type="button" aria-expanded="false" aria-controls="hint">Show hint</button><button class="quiet" id="next" type="button">Skip puzzle</button></div>
+    <p id="hint" class="hint" hidden></p>
+    <section id="feedback" class="feedback" aria-live="polite" tabindex="-1" hidden></section>
+  </section>
+  <section class="stats" aria-label="Session progress"><div><strong id="hits">0 / 0</strong><span>Within range</span></div><div><strong id="streak">0</strong><span>Current streak</span></div><div><strong id="speed">—</strong><span>Last answer</span></div></section>
+  <p class="fine">Hypothetical contracts · European pricing · Zero rates and dividends</p>
+</main>
+<dialog id="learn">
+  <div class="dialog-head"><h2>Estimate in three steps</h2><form method="dialog"><button class="quiet">Close</button></form></div>
+  <ol>
+    <li><strong>Find the expected move.</strong> Multiply spot × IV × √(days ÷ 365). For a month, use roughly 0.29 for the time factor. For a week, use 0.14.</li>
+    <li><strong>Estimate the time value.</strong> At the money, use 40% of the move for either a call or a put. At half a move from spot, use 20%. At one move, use 8%. Interpolate between those anchors.</li>
+    <li><strong>Add intrinsic value.</strong> A call has intrinsic value when spot is above strike. A put has it when strike is above spot. Add the difference only when the option is in the money.</li>
+  </ol>
+  <p class="fine">Answers use Black–Scholes. The accepted band is ±20% or ±10¢ per share, whichever is wider.</p>
+</dialog>
+</body>
+</html>
