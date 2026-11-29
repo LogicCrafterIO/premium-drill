@@ -1,3 +1,5 @@
+import { indexPools } from './index-pools.mjs';
+
 const profiles = {
   SPY: { name: 'S&P 500 ETF', spot: 680, step: 5, vols: [14, 18, 23] },
   QQQ: { name: 'Nasdaq-100 ETF', spot: 625, step: 5, vols: [19, 24, 31] },
@@ -34,8 +36,16 @@ export function premium(puzzle) {
 }
 
 export function makePuzzle(filter, difficulty) {
-  const ticker = filter === 'mix' ? sample(Object.keys(profiles)) : filter;
-  const { name, spot, step, vols } = profiles[ticker];
+  const pool = indexPools[filter];
+  const member = pool && sample(pool);
+  const ticker = member ? member[0] : filter === 'mix' ? sample(Object.keys(profiles)) : filter;
+  const profile = profiles[ticker] ?? {
+    name: member[1],
+    spot: sample([25, 50, 75, 100, 125, 150, 200, 250, 300]),
+    step: 2.5,
+    vols: [20, 30, 40, 50],
+  };
+  const { name, spot, step, vols } = profile;
   const puzzle = { ticker, name, spot, iv: sample(vols) / 100, days: sample([7, 14, 30, 45, 60]), kind: sample(['Call', 'Put']) };
   if (difficulty === 'atm') return { ...puzzle, strike: spot };
   const distance = expectedMove(puzzle) * sample([-1, -0.5, 0, 0.5, 1]);

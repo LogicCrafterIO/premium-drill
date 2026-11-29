@@ -14,7 +14,12 @@
   <header class="top"><strong><span class="mark" aria-hidden="true">≈</span> Premium Drill</strong><button id="learn-button" class="quiet" type="button">How to estimate</button></header>
   <section class="intro"><h1>Price it in your head.</h1><p>Estimate the premium, then see how close you got.</p></section>
   <div class="toolbar">
-    <label>Underlying <select id="underlying"><option value="mix">Mixed</option><option>SPY</option><option>QQQ</option><option>AAPL</option><option>AMD</option><option>CORZ</option></select></label>
+    <label>Underlying <select id="underlying">
+      <option value="mix">Mixed</option>
+      <option value="sp500">Random S&amp;P 500</option>
+      <option value="nasdaq100">Random Nasdaq-100</option>
+      <option>SPY</option><option>QQQ</option><option>AAPL</option><option>AMD</option><option>CORZ</option>
+    </select></label>
     <label>Difficulty <select id="difficulty"><option value="atm">At the money</option><option value="mixed">Across strikes</option></select></label>
   </div>
   <section class="card" aria-labelledby="contract">
